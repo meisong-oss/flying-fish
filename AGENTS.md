@@ -38,31 +38,36 @@
 3. **修改 index.html**：在 `<main class="works" id="works">` 里、最后一个作品区块之后，按下面的模板加一段，编号顺延：
 
 ```html
-  <section class="work">
+  <section class="work reveal">
+    <div class="meta">
+      <span class="no">04</span>
+      <h3 class="title">标题</h3>
+      <span class="place">地点 · 英文地名大写</span>
+    </div>
     <figure data-full="文件名.jpg">
       <img src="文件名.jpg" alt="标题" loading="lazy">
     </figure>
-    <div class="caption">
-      <span class="no">No.04</span>
-      <span class="title">标题</span>
-      <span class="place">地点</span>
-    </div>
   </section>
 ```
 
    - `data-full` 和 `src` 两处文件名都要改
+   - 编号是两位数（04、05……），地点格式如「北京 · BEIJING」
    - 标题和地点**先问主人**，不要自己编
-   - 作品会自动一左一右交替排版，不需要额外设置
+   - 作品会自动一左一右交替排版；「作品 Works」右边的总数由脚本自动统计，不用手动改
 4. **提交**到 `main`，说明写清楚，例如「添加作品 No.04 胡同」
 5. 等 1～2 分钟，打开网址确认新作品显示正常、点击能放大
 
 ## 设计规范（不要改动，除非主人要求）
 
-- 底色 `#f4f1ea`（米白纸张），文字 `#2b2a27`，辅助灰 `#8a857b`，强调红 `#9c3b2e`（印章、编号）
-- 字体：宋体系（Songti SC / STSong / SimSun），英文用 Georgia 斜体
-- 封面：竖排大标题「飞鱼」+ 红色小印章「作品」，左上角 FLYING FISH，右下竖排一句话
-- 作品说明文字竖排；手机端（宽度 ≤ 700px）自动改成横排、单列
-- 点击照片全屏放大，点击或按 Esc 关闭
+- 底色 `#f2eee5`（米白纸张，带轻微纸张颗粒），文字 `#1f1e1b`，辅助灰 `#8a857b`，分隔线 `#cfc8ba`，强调红 `#a33a2b`（印章、编号、作品总数）
+- 字体：中文用宋体系（Songti SC / STSong / SimSun），英文和数字用 Georgia 斜体
+- 页面结构（从上到下）：
+  1. 封面：顶栏（Flying Fish ／ 海报作品集）、背景大号描边英文「Flying Fish」、超大竖排「飞鱼」+ 红色印章「作品集」、左下两行简介、右下「向下」
+  2. 关于：大号宣言「把路过的风景，印成一张海报。」，「海报」二字为强调红
+  3. 作品：大标题「作品 Works」+ 红色作品总数；每个作品左右交替，一侧是超大红色斜体编号 + 标题 + 地点，另一侧是照片
+  4. 页脚：超大「Flying Fish 飞鱼」+ 版权行
+- 滚动时作品淡入；点击照片全屏放大，点击或按 Esc 关闭
+- 手机端（宽度 ≤ 760px）自动改为单列，编号和标题横排在照片上方
 - 不引入外部字体、框架或 CDN，保持单文件
 
 ## 注意事项
