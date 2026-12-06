@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flying Fish · 飞鱼</title>
+<meta name="description" content="Flying Fish 海报作品集">
+<style>
+  :root {
+    --paper: #f4f1ea;
+    --ink: #2b2a27;
+    --muted: #8a857b;
+    --line: #d9d3c7;
+    --accent: #9c3b2e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Songti SC", "STSong", "SimSun", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* 封面 */
+  .cover {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 6vh 6vw;
+    position: relative;
+  }
+  .cover .en {
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: clamp(14px, 1.4vw, 18px);
+    letter-spacing: 0.3em;
+    color: var(--muted);
+    justify-self: start;
+    align-self: start;
+  }
+  .cover h1 {
+    writing-mode: vertical-rl;
+    font-size: clamp(56px, 9vw, 120px);
+    font-weight: 400;
+    letter-spacing: 0.35em;
+    line-height: 1;
+  }
+  .cover .seal {
+    display: inline-block;
+    writing-mode: horizontal-tb;
+    margin-top: 0.6em;
+    font-size: 14px;
+    letter-spacing: 0;
+    color: var(--paper);
+    background: var(--accent);
+    padding: 6px 7px;
+    line-height: 1.2;
+  }
+  .cover .verse {
+    writing-mode: vertical-rl;
+    justify-self: end;
+    align-self: end;
+    font-size: clamp(14px, 1.3vw, 17px);
+    letter-spacing: 0.4em;
+    color: var(--muted);
+  }
+  .scroll-hint {
+    position: absolute;
+    bottom: 4vh;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 12px;
+    letter-spacing: 0.4em;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .scroll-hint::after {
+    content: "";
+    display: block;
+    width: 1px;
+    height: 40px;
+    background: var(--muted);
+    margin: 10px auto 0;
+  }
+
+  /* 作品 */
+  .works {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 10vh 6vw;
+  }
+  .work {
+    display: grid;
+    grid-template-columns: 1fr 120px;
+    gap: 40px;
+    margin-bottom: 16vh;
+    align-items: end;
+  }
+  .work:nth-child(even) { grid-template-columns: 120px 1fr; }
+  .work:nth-child(even) figure { order: 2; }
+  .work figure { cursor: zoom-in; }
+  .work img {
+    width: 100%;
+    height: auto;
+    display: block;
+    box-shadow: 0 20px 50px -25px rgba(43, 42, 39, 0.45);
+    transition: transform 0.6s ease;
+  }
+  .work figure:hover img { transform: translateY(-4px); }
+  .caption {
+    writing-mode: vertical-rl;
+    justify-self: center;
+    padding-bottom: 8px;
+  }
+  .caption .no {
+    font-family: Georgia, serif;
+    font-style: italic;
+    color: var(--accent);
+    font-size: 14px;
+    letter-spacing: 0.2em;
+    margin-left: 14px;
+  }
+  .caption .title {
+    font-size: 24px;
+    letter-spacing: 0.5em;
+  }
+  .caption .place {
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 0.3em;
+    margin-right: 10px;
+  }
+
+  /* 页脚 */
+  footer {
+    border-top: 1px solid var(--line);
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 6vw 60px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 0.2em;
+  }
+
+  /* 点击放大 */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(28, 27, 25, 0.94);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 4vh 4vw;
+    cursor: zoom-out;
+    z-index: 10;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+
+  /* 手机 */
+  @media (max-width: 700px) {
+    .cover { grid-template-columns: 1fr; justify-items: center; gap: 6vh; }
+    .cover .en, .cover .verse { justify-self: center; align-self: center; }
+    .work, .work:nth-child(even) { grid-template-columns: 1fr; gap: 16px; margin-bottom: 10vh; }
+    .work:nth-child(even) figure { order: 0; }
+    .caption { writing-mode: horizontal-tb; justify-self: start; }
+    .caption .no { margin: 0 12px 0 0; }
+    .caption .title { font-size: 20px; letter-spacing: 0.3em; }
+    .caption .place { margin: 0 0 0 10px; }
+    footer { flex-direction: column; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <div class="en">FLYING FISH</div>
+  <h1>飞鱼<span class="seal">作品</span></h1>
+  <div class="verse">把路过的风景，印成一张海报</div>
+  <a class="scroll-hint" href="#works">往下看</a>
+</header>
+
+<main class="works" id="works">
+
+  <section class="work">
+    <figure data-full="九寨.JPG">
+      <img src="九寨.JPG" alt="九寨" loading="lazy">
+    </figure>
+    <div class="caption">
+      <span class="no">No.01</span>
+      <span class="title">九寨</span>
+      <span class="place">四川</span>
+    </div>
+  </section>
+
+  <section class="work">
+    <figure data-full="北京胡同5.JPG">
+      <img src="北京胡同5.JPG" alt="北京胡同" loading="lazy">
+    </figure>
+    <div class="caption">
+      <span class="no">No.02</span>
+      <span class="title">胡同</span>
+      <span class="place">北京</span>
+    </div>
+  </section>
+
+  <section class="work">
+    <figure data-full="宽窄巷子02.JPG">
+      <img src="宽窄巷子02.JPG" alt="宽窄巷子" loading="lazy">
+    </figure>
+    <div class="caption">
+      <span class="no">No.03</span>
+      <span class="title">宽窄巷子</span>
+      <span class="place">成都</span>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span>Flying Fish · 飞鱼</span>
+  <span>海报作品集</span>
+</footer>
+
+<div class="lightbox" id="lightbox"><img alt=""></div>
+
+<script>
+  var box = document.getElementById('lightbox');
+  var boxImg = box.querySelector('img');
+  document.querySelectorAll('.work figure').forEach(function (f) {
+    f.addEventListener('click', function () {
+      boxImg.src = f.dataset.full;
+      box.classList.add('open');
+    });
+  });
+  box.addEventListener('click', function () { box.classList.remove('open'); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') box.classList.remove('open');
+  });
+</script>
+
+</body>
+</html>
